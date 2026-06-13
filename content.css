@@ -1,0 +1,186 @@
+:host {
+  all: initial;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.linguapop-launcher {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(67, 56, 202, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  box-shadow: 0 8px 24px rgba(49, 46, 129, 0.3);
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 38px;
+  text-align: center;
+}
+
+.linguapop-launcher.visible,
+.linguapop-card.visible {
+  display: block;
+}
+
+.linguapop-launcher:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(49, 46, 129, 0.38);
+}
+
+.linguapop-card {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #172033;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef2f7;
+  color: #4338ca;
+  background: #fafaff;
+}
+
+.icon-button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 24px;
+}
+
+.icon-button:hover {
+  background: #eef2ff;
+}
+
+.card-body {
+  padding: 14px;
+}
+
+.source-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.source-text,
+.translation-text,
+.error-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-text {
+  color: #111827;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.phonetic {
+  margin: 5px 0 0;
+  color: #64748b;
+}
+
+.speak-button,
+.result-actions button {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  color: #4338ca;
+  background: #eef2ff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.speak-button:hover,
+.result-actions button:hover {
+  background: #e0e7ff;
+}
+
+.divider {
+  height: 1px;
+  margin: 14px 0;
+  background: #eef2f7;
+}
+
+.translation-label {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.translation-text {
+  color: #172033;
+  font-size: 16px;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.loading-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 14px;
+  color: #64748b;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #c7d2fe;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: linguapop-spin 0.8s linear infinite;
+}
+
+.error-box {
+  margin-top: 14px;
+  padding: 11px;
+  border-radius: 10px;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.error-box p {
+  margin-top: 4px;
+  color: #b91c1c;
+}
+
+@keyframes linguapop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

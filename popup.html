@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaPop 设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo" aria-hidden="true">译</div>
+      <div>
+        <h1>LinguaPop</h1>
+        <p>划词翻译与英文朗读</p>
+      </div>
+    </header>
+
+    <section class="setting-row">
+      <div>
+        <strong>启用划词翻译</strong>
+        <span>选中英文后显示翻译按钮</span>
+      </div>
+      <label class="switch">
+        <input id="enabled" type="checkbox">
+        <span></span>
+      </label>
+    </section>
+
+    <section class="field">
+      <label for="voiceLocale">默认发音</label>
+      <select id="voiceLocale">
+        <option value="en-US">美式英语</option>
+        <option value="en-GB">英式英语</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label for="speechRate">朗读速度</label>
+      <select id="speechRate">
+        <option value="0.75">慢速 0.75×</option>
+        <option value="1">正常 1.0×</option>
+        <option value="1.25">快速 1.25×</option>
+      </select>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <aside>
+      <strong>使用方法</strong>
+      <p>在网页中选中英文，点击旁边的“译”按钮。也可以右键选中的英文并选择 LinguaPop。</p>
+    </aside>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
