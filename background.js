@@ -6,6 +6,7 @@ const DEFAULT_SETTINGS = {
 
 const MAX_TEXT_LENGTH = 500;
 const MENU_ID = "linguapop-translate-selection";
+const RETRY_DELAYS = [0, 600, 1600];
 
 chrome.runtime.onInstalled.addListener(async () => {
   const stored = await chrome.storage.local.get(DEFAULT_SETTINGS);
@@ -85,7 +86,7 @@ async function translateText(value) {
   url.searchParams.set("q", text);
   url.searchParams.set("langpair", "en|zh-CN");
 
-  const response = await fetchWithTimeout(url.toString(), 10000);
+  const response = await fetchWithRetry(url.toString(), 10000);
   if (!response.ok) {
     throw new Error("翻译服务暂时不可用，请稍后重试。");
   }
@@ -106,7 +107,7 @@ async function lookupWord(value) {
   }
 
   const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
-  const response = await fetchWithTimeout(url, 8000);
+  const response = await fetchWithRetry(url, 8000);
   if (!response.ok) {
     return { ok: false, error: "未找到音标。" };
   }
@@ -153,4 +154,30 @@ async function fetchWithTimeout(url, timeoutMs) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchWithRetry(url, timeoutMs) {
+  let lastError;
+
+  for (const delay of RETRY_DELAYS) {
+    if (delay) {
+      await wait(delay);
+    }
+
+    try {
+      const response = await fetchWithTimeout(url, timeoutMs);
+      if (response.ok || response.status < 500) {
+        return response;
+      }
+      lastError = new Error("服务暂时不可用，请稍后重试。");
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError || new Error("网络连接失败，请检查网络后重试。");
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

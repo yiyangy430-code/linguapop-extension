@@ -2,6 +2,11 @@
 
 LinguaPop 是一款无需注册、无需 API Key 的 Chrome / Edge 浏览器扩展。选中网页中的英文，点击旁边的“译”按钮，即可查看中文翻译并播放英文发音。
 
+## 下载最新版
+
+- [下载 LinguaPop 最新版本](https://github.com/yiyangy430-code/linguapop-extension/releases/latest)
+- 当前版本：`V1.0.1`
+
 ## 两分钟安装
 
 ![Chrome 与 Edge 安装流程](assets/install-guide.svg)
@@ -43,7 +48,18 @@ LinguaPop 是一款无需注册、无需 API Key 的 Chrome / Edge 浏览器扩�
 - 美式、英式发音偏好
 - 三档朗读速度
 - 右键菜单翻译
+- 网络切换后自动恢复并重试当前翻译
+- 发音按钮显示正在播放状态，播放时再次点击可停止
 - 一次最多翻译 500 个字符
+
+## V1.0.1 更新内容
+
+- 网络短暂中断或切换后自动重试翻译请求。
+- 网络恢复后自动重新翻译当前内容。
+- 优先使用系统本地英文声音，减少网络变化对发音的影响。
+- 发音按钮在播放时显示“正在播放”，再次点击可以停止。
+
+完整版本记录请查看 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 常见问题
 
@@ -77,6 +93,14 @@ LinguaPop 是一款无需注册、无需 API Key 的 Chrome / Edge 浏览器扩�
 ## 卸载方法
 
 打开 `chrome://extensions` 或 `edge://extensions`，找到 LinguaPop，点击“移除”。
+
+## 反馈问题
+
+使用中遇到翻译失败、发音不可用、网页显示冲突或安装困难时，请前往：
+
+[提交 LinguaPop 使用问题](https://github.com/yiyangy430-code/linguapop-extension/issues/new)
+
+反馈时建议说明浏览器名称、浏览器版本、问题网页和复现步骤，请勿提交密码或其他敏感内容。
 
 ## 使用的免费服务
 

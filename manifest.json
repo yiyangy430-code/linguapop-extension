@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LinguaPop 划词翻译",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "选中英文，快速查看中文翻译并朗读发音。",
   "permissions": [
     "storage",

@@ -11,6 +11,8 @@
   let selectedText = "";
   let selectionRect = null;
   let requestId = 0;
+  let retryWhenOnline = false;
+  let activeSpeakButton = null;
 
   const host = document.createElement("div");
   host.id = HOST_ID;
@@ -52,6 +54,7 @@
   document.addEventListener("keydown", handleKeydown, true);
   window.addEventListener("scroll", hideLauncher, true);
   window.addEventListener("resize", closeAll);
+  window.addEventListener("online", handleOnline);
 
   launcher.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -128,6 +131,7 @@
     selectedText = normalizeText(text);
     selectionRect = rect || centeredRect();
     const currentRequest = ++requestId;
+    retryWhenOnline = false;
 
     cardBody.innerHTML = `
       <p class="source-text"></p>
@@ -154,6 +158,7 @@
       return;
     }
     if (!translationResponse?.ok) {
+      retryWhenOnline = !navigator.onLine || isNetworkError(translationResponse?.error);
       showError(translationResponse?.error || "翻译失败，请稍后重试。", true);
       return;
     }
@@ -187,7 +192,9 @@
     phoneticElement.textContent = phonetic || "";
     phoneticElement.hidden = !phonetic;
     cardBody.querySelector(".translation-text").textContent = translation;
-    cardBody.querySelector(".speak-button").addEventListener("click", () => speak(source));
+    cardBody.querySelector(".speak-button").addEventListener("click", (event) => {
+      speak(source, event.currentTarget);
+    });
     cardBody.querySelector(".copy-button").addEventListener("click", copyTranslation);
   }
 
@@ -212,22 +219,61 @@
     positionCard(selectionRect);
   }
 
-  function speak(text) {
+  function speak(text, button) {
     if (!("speechSynthesis" in window)) {
       showError("当前浏览器不支持英文朗读。");
       return;
     }
 
+    if (activeSpeakButton === button && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      resetSpeakButton(button);
+      return;
+    }
+
+    resetSpeakButton(activeSpeakButton);
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = settings.voiceLocale;
     utterance.rate = Number(settings.speechRate) || 1;
     const voices = window.speechSynthesis.getVoices();
     utterance.voice =
+      voices.find((voice) => voice.localService && voice.lang === settings.voiceLocale) ||
       voices.find((voice) => voice.lang === settings.voiceLocale) ||
+      voices.find((voice) => voice.localService && voice.lang?.startsWith("en")) ||
       voices.find((voice) => voice.lang?.startsWith("en")) ||
       null;
+
+    utterance.onstart = () => setSpeakButtonPlaying(button);
+    utterance.onend = () => resetSpeakButton(button);
+    utterance.onerror = () => resetSpeakButton(button);
     window.speechSynthesis.speak(utterance);
+  }
+
+  function setSpeakButtonPlaying(button) {
+    activeSpeakButton = button;
+    button.classList.add("playing");
+    button.textContent = "■ 正在播放";
+    button.setAttribute("aria-label", "停止朗读");
+  }
+
+  function resetSpeakButton(button) {
+    if (!button) {
+      return;
+    }
+    button.classList.remove("playing");
+    button.textContent = "▶ 发音";
+    button.setAttribute("aria-label", "朗读英文");
+    if (activeSpeakButton === button) {
+      activeSpeakButton = null;
+    }
+  }
+
+  function handleOnline() {
+    if (retryWhenOnline && card.classList.contains("visible") && selectedText) {
+      retryWhenOnline = false;
+      showTranslation(selectedText, selectionRect);
+    }
   }
 
   async function copyTranslation(event) {
@@ -284,6 +330,8 @@
     hideLauncher();
     card.classList.remove("visible");
     window.speechSynthesis?.cancel();
+    resetSpeakButton(activeSpeakButton);
+    retryWhenOnline = false;
   }
 
   function hideLauncher() {
@@ -318,6 +366,10 @@
 
   function containsEnglish(text) {
     return /[a-z]/i.test(text);
+  }
+
+  function isNetworkError(message) {
+    return /网络|超时|连接|断开|不可用/.test(message || "");
   }
 
   function clamp(value, min, max) {

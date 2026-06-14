@@ -126,6 +126,16 @@ button {
   background: #e0e7ff;
 }
 
+.speak-button.playing {
+  color: #fff;
+  border-color: #4f46e5;
+  background: #4f46e5;
+}
+
+.speak-button.playing:hover {
+  background: #4338ca;
+}
+
 .divider {
   height: 1px;
   margin: 14px 0;
